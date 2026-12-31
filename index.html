@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Temi Ilori - Cloud &amp; Network Systems Engineer</title>
-    <meta name="description" content="Temi Ilori is a Cloud and Network Systems Engineer focused on reliable Internet infrastructure, customer problem-solving, and practical technical delivery." />
+    <title>Temi Ilori | Systems, Support and Markets</title>
+    <meta name="description" content="Temi Ilori finds out why systems break and fixes them. Support engineering at Cloudflare and Cisco, and the builder of ARIA, a paper trading bot with its own risk limits." />
+    <meta property="og:title" content="Temi Ilori | Systems, Support and Markets" />
+    <meta property="og:description" content="Support engineering at Cloudflare and Cisco, and the builder of ARIA, a paper trading bot with its own risk limits." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://temi-ilori-portfolio.netlify.app/" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +85,8 @@
         h2::after {
             content: '';
             display: block;
-            width: 300px;
+            flex: 0 1 300px;
+            min-width: 0;
             height: 1px;
             background-color: var(--line-color);
             margin-left: 20px;
@@ -222,7 +227,7 @@
         .hero > * { position: relative; z-index: 1; }
         .hero p:first-child { color: var(--accent-color); font-family: var(--font-mono); margin-bottom: 20px; }
         .hero h1 { font-size: 3.8rem; color: var(--text-color-primary); line-height: 1.1; margin-bottom: 10px; }
-        .hero h2 { font-size: 2.8rem; color: var(--text-color-tertiary); line-height: 1.1; margin-bottom: 24px; min-height: 78px; }
+        .hero h2 { white-space: normal; font-size: 2.8rem; color: var(--text-color-tertiary); line-height: 1.1; margin-bottom: 24px; min-height: 78px; }
         .hero h2::after { display: none; }
         .hero .intro-copy {
             max-width: 760px;
@@ -353,7 +358,7 @@
         .project-links a .fa-github {
             font-size: 1.5rem;
             color: transparent;
-            -webkit-text-stroke: 1.5px rgba(100, 255, 218, 0.75);
+            -webkit-text-stroke: 1.5px var(--accent-color);
             transition: all 0.3s ease;
         }
         .project-links a:hover .fa-github {
@@ -424,6 +429,25 @@
         .footer-social-links a { color: var(--text-color-tertiary); transition: color 0.3s; }
         .footer-social-links a:hover { color: var(--accent-color); }
 
+        .card-featured { grid-column: 1 / -1; border-top: 2px solid var(--accent-color); padding: 2rem; }
+        .card-featured h3 { font-size: 1.7rem; }
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1.4rem 0; padding: 0; font-family: var(--font-mono); font-size: 0.85rem; }
+        .flow li { margin: 0; padding: 0.55rem 0.9rem; border: 1px solid var(--line-color); border-radius: 4px; color: var(--text-color-primary); }
+        .flow li::before { content: none; }
+        .flow li.gate { border-color: var(--accent-color); color: var(--accent-color); background: var(--accent-tint-color); }
+        .flow li + li { margin-left: 1.6rem; }
+        .flow li + li::after { content: '→'; position: absolute; left: -1.75rem; color: var(--text-color-tertiary); }
+        .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.6rem 0; }
+        .facts div { border-left: 2px solid var(--line-color); padding-left: 0.9rem; font-size: 0.9rem; line-height: 1.45; }
+        .facts strong { display: block; color: var(--text-color-primary); font-size: 1.5rem; line-height: 1.3; }
+        .wins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        button.theme-toggle { background: none; border: 0; padding: 0; line-height: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero::before, .hero::after { animation: none; }
+            html { scroll-behavior: auto; }
+        }
+
         @keyframes drift {
             0%, 100% {
                 transform: translate3d(0, 0, 0) scale(1);
@@ -448,8 +472,20 @@
             .hero h2 { font-size: 2rem; min-height: 80px; }
             .hero-buttons { flex-direction: column; align-items: flex-start; }
             h2 { font-size: 1.5rem; }
-            nav { padding: 0 25px; }
-            nav ol { display: none; }
+            nav { padding: 0 12px; height: 60px; justify-content: center; }
+            nav ol { gap: 0; width: 100%; justify-content: space-between; }
+            nav ol li { margin: 0; padding: 0; }
+            nav ol li a { font-size: 0.8rem; padding: 10px 5px; }
+            nav ol li a.button { display: none; }
+            main { padding: 0 24px; }
+            .hero { padding: 0; }
+            .facts { grid-template-columns: repeat(2, 1fr); }
+            .wins { grid-template-columns: 1fr; }
+            .timeline { padding-left: 1.6rem; }
+            .timeline-item::before { left: -35px; }
+            .flow { flex-direction: column; align-items: stretch; gap: 1.6rem; }
+            .flow li + li { margin-left: 0; }
+            .flow li + li::after { content: '↓'; left: 50%; top: -1.65rem; }
         }
     </style>
 </head>
@@ -457,12 +493,12 @@
     <nav>
         <ol>
             <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
             <li><a href="#skills" class="nav-link">Skills</a></li>
             <li><a href="#experience" class="nav-link">Experience</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
             <li><a href="./Temiloluwa-Ilori-Resume.pdf" download class="button">Resume</a></li>
-            <li><div class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" role="button"><i class="fas fa-adjust"></i></div></li>
+            <li><button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fas fa-adjust"></i></button></li>
         </ol>
     </nav>
 
@@ -477,57 +513,158 @@
             <p data-aos="fade-up" data-aos-delay="100">Hi, my name is</p>
             <h1 data-aos="fade-up" data-aos-delay="200">Temi Ilori.</h1>
             <h2 data-aos="fade-up" data-aos-delay="300" class="tagline"></h2>
-            <p class="intro-copy" data-aos="fade-up" data-aos-delay="400">I’m a cloud and network systems engineer who likes getting to the root of hard technical problems. At Cloudflare, I support customers across the Internet stack, from DNS and CDN to Zero Trust, Workers, and DDoS mitigation, helping them resolve issues that matter to their teams and users.</p>
+            <p class="intro-copy" data-aos="fade-up" data-aos-delay="400">I like finding out why things break and making sure they stay fixed. I did that for customers at Cloudflare and Cisco, and then I built ARIA, a paper trading bot that has to get past its own risk limits before it can buy anything. Now I want to do that work on the systems behind the markets.</p>
             <div class="hero-buttons" data-aos="fade-up" data-aos-delay="500">
-                <a href="https://www.linkedin.com/in/temiilori/" target="_blank" class="button">Get In Touch</a>
+                <a href="#projects" class="button">See ARIA</a>
+                <a href="https://www.linkedin.com/in/temiilori/" target="_blank" rel="noopener noreferrer" class="button">Get In Touch</a>
                 <a href="./Temiloluwa-Ilori-Resume.pdf" download class="button">Download Resume</a>
             </div>
         </section>
 
         <section id="about" data-aos="fade-up">
             <h2>About Me</h2>
-            <p>I’m drawn to the part of engineering where a technical issue has real consequences for someone on the other side. My approach is to understand the system, isolate the constraint, and communicate a path forward that is technically sound and useful to the customer.</p>
-            <p>My background spans enterprise support, networking, cloud-hosted applications, APIs, and operational troubleshooting. That range lets me move comfortably from a packet-level question to an application or configuration issue without losing sight of the broader system.</p>
-            <p>I’m building a career around dependable Internet infrastructure that helps teams run faster, safer, and with less complexity. I bring curiosity, clear communication, and the habit of owning a problem through resolution.</p>
+            <p>I’m a senior at the University of Houston studying Computer Information Systems with a minor in Business Administration. I graduate in May 2027.</p>
+            <p>Most of my work so far has been on the support side, where someone is waiting on you and the clock is running. You reproduce the problem, read the logs, find the real cause, and explain it in a way that makes sense. I closed 186 cases that way at Cloudflare and more than 80 at Cisco, and at both I built a tool so the next person could get there faster.</p>
+            <p>I got into markets by building. My first version of ARIA would keep buying even when the market was down, so I gave the next one a daily loss limit and position caps. That taught me that knowing when not to trade matters as much as the signal. It’s also why I’m drawn to trading operations, production support, and the systems that keep a trading desk running.</p>
+        </section>
+
+        <section id="projects" data-aos="fade-up">
+            <h2>Selected Projects</h2>
+            <div class="project-cards">
+                <div class="card card-featured">
+                    <div class="project-links">
+                        <a href="https://github.com/Temi-Ilori/aria" target="_blank" rel="noopener noreferrer" aria-label="ARIA on GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="card-content">
+                        <h3>ARIA, an Automated Paper Trading System</h3>
+                        <p>ARIA trades AAPL, MSFT, SPY, and NVDA on moving average and RSI signals. No signal goes straight to the broker. Every order has to clear the risk checks first, and the bot writes down what it did in a daily journal. It only trades paper money, and there is no live mode to switch on.</p>
+                        <ul class="flow" aria-label="How a trade moves through ARIA">
+                            <li>Signal</li><li class="gate">Risk check</li><li>Paper order</li><li>Journal</li>
+                        </ul>
+                        <div class="facts">
+                            <div><strong>3%</strong>daily loss and it stops buying</div>
+                            <div><strong>10%</strong>of equity at most in one stock</div>
+                            <div><strong>68</strong>automated tests on every change</div>
+                            <div><strong>0</strong>duplicate orders on a retry, by design</div>
+                        </div>
+                        <ul>
+                            <li>The backtester models slippage, never looks ahead, and compares return, Sharpe ratio, and max drawdown against just buying and holding.</li>
+                            <li>The trader, dashboard, backtester, and Postgres database run as separate Docker services with health checks and JSON logs.</li>
+                            <li>GitHub Actions runs the tests and a separate risk check, and nothing publishes unless they pass.</li>
+                        </ul>
+                    </div>
+                    <div class="tech-stack">
+                        <span>Python</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span><span>Flask</span><span>Alpaca API</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="project-links">
+                        <a href="https://temi-ilori.github.io/Beat-the-Market/" target="_blank" rel="noopener noreferrer" aria-label="Open the live demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <a href="https://github.com/Temi-Ilori/Beat-the-Market" target="_blank" rel="noopener noreferrer" aria-label="Beat the Market on GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Beat the Market Portfolio Simulator</h3>
+                        <p>Pick 3 stocks and compare them against the S&amp;P 500.</p>
+                        <ul>
+                            <li>Pulls live market data from Finnhub and charts it against SPY.</li>
+                            <li>Scores how diversified a portfolio is, so the risk is easy to see.</li>
+                            <li>Deployed as a static site on AWS S3.</li>
+                        </ul>
+                    </div>
+                    <div class="tech-stack">
+                        <span>JavaScript</span><span>HTML/CSS</span><span>Finnhub API</span><span>S3</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="project-links">
+                        <a href="https://cf-troubleshooter.temiilori27.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open the troubleshooting assistant"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Troubleshooting Assistant</h3>
+                        <p>A chat tool I built during my Cloudflare internship to help engineers diagnose DNS, caching, TLS, and error code issues faster.</p>
+                        <ul>
+                            <li>Adopted by 5 engineers on the support team.</li>
+                            <li>Cut time-to-diagnosis on recurring error codes by about 80%.</li>
+                            <li>Remembers the conversation, so follow-up questions work.</li>
+                        </ul>
+                    </div>
+                    <div class="tech-stack">
+                        <span>Cloudflare Workers</span><span>Workers AI</span><span>Llama 3.1</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="project-links">
+                        <a href="https://github.com/Temi-Ilori/final-project-Temi-Ilori" target="_blank" rel="noopener noreferrer" aria-label="Recipe Inventory API on GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Recipe Inventory API</h3>
+                        <p>An inventory system where the numbers always have to add up. Cook a recipe and the stock updates with it.</p>
+                        <ul>
+                            <li>Checks and deducts stock in a single step, so a failed update never leaves the counts half done.</li>
+                            <li>REST endpoints for recipes, ingredients, and inventory.</li>
+                        </ul>
+                    </div>
+                    <div class="tech-stack">
+                        <span>Flask</span><span>SQL</span><span>AWS Aurora</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Self-Hosted Site with Zero Trust Access</h3>
+                        <p>My own site, served through a private tunnel and locked behind a one-time PIN.</p>
+                        <ul>
+                            <li>The server is never exposed to the public internet.</li>
+                            <li>Visitors verify by email before the page loads.</li>
+                        </ul>
+                    </div>
+                    <div class="tech-stack">
+                        <span>Cloudflare Tunnel</span><span>Access</span><span>DNS</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section id="skills" data-aos="fade-up">
             <h2>Core Toolkit</h2>
             <div class="skills-grid">
                 <div class="skill-category">
-                    <h3>Programming &amp; Databases</h3>
+                    <h3>Markets &amp; Risk</h3>
                     <div class="skills-list">
-                        <span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span>
+                        <span>Backtesting</span><span>Slippage</span><span>Sharpe Ratio</span><span>Max Drawdown</span><span>Position Limits</span><span>Moving Averages</span><span>RSI</span><span>Alpaca API</span><span>Finnhub API</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>Frameworks &amp; Tools</h3>
+                    <h3>Programming &amp; Data</h3>
                     <div class="skills-list">
-                        <span>Angular</span><span>Flask</span><span>Git</span><span>Linux</span><span>VS Code</span><span>Wireshark</span>
+                        <span>Python</span><span>SQL</span><span>Bash</span><span>JavaScript</span><span>Java</span><span>R</span><span>pandas</span><span>PostgreSQL</span><span>MySQL</span><span>Flask</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>Cloud &amp; Architecture</h3>
+                    <h3>Production &amp; Support</h3>
                     <div class="skills-list">
-                        <span>Cloudflare</span><span>AWS</span><span>RDS</span><span>Aurora</span><span>IAM</span><span>REST APIs</span><span>GraphQL</span><span>S3</span>
+                        <span>Linux</span><span>Docker</span><span>GitHub Actions</span><span>Grafana</span><span>Log Analysis</span><span>Incident Triage</span><span>Root-Cause Analysis</span><span>Git</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>Networking &amp; Systems</h3>
+                    <h3>Analysis &amp; Reporting</h3>
                     <div class="skills-list">
-                        <span>CDN</span><span>DNS</span><span>Zero Trust</span><span>DDoS Mitigation</span><span>BGP</span><span>TCP/IP</span><span>NAT</span><span>VLANs</span><span>DHCP</span><span>Firewall Policies</span><span>OSI Troubleshooting</span>
+                        <span>Excel</span><span>Tableau</span><span>Power BI</span><span>PowerPoint</span><span>Data Validation</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>Certifications</h3>
+                    <h3>Networking</h3>
                     <div class="skills-list">
-                        <span>AWS Cloud Practitioner</span><span>CodePath DSA</span><span>Web3 Security &amp; Data Analytics</span><span>Cluster Computing</span>
+                        <span>TCP/IP</span><span>DNS</span><span>TLS</span><span>BGP</span><span>VLANs</span><span>NAT</span><span>DHCP</span><span>Load Balancing</span><span>Firewalls</span><span>Wireshark</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>Core Strengths</h3>
+                    <h3>Cloud</h3>
                     <div class="skills-list">
-                        <span>Customer Problem-Solving</span><span>Technical Delivery</span><span>System Reliability</span><span>Cloud Support</span><span>Root-Cause Analysis</span>
+                        <span>AWS</span><span>EC2</span><span>RDS</span><span>Lambda</span><span>S3</span><span>IAM</span><span>CloudFormation</span><span>Cloudflare</span><span>Zero Trust</span>
                     </div>
                 </div>
             </div>
@@ -538,34 +675,21 @@
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-content">
+                        <h3>Web Developer @ <span>University of Houston</span></h3>
+                        <p class="date">Oct 2026 - Present</p>
+                        <ul>
+                            <li>Migrating a production site of about 1,000 pages (Node.js, PM2, PostgreSQL) off a Linux VM, with the database backup and media already restored to a full local copy.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
                         <h3>Technical Support Engineering Intern @ <span>Cloudflare</span></h3>
-                        <p class="date">May 2026 - Present</p>
+                        <p class="date">May 2026 - Aug 2026</p>
                         <ul>
-                            <li>Diagnose and resolve technical issues across Cloudflare’s product suite for enterprise customers with high-availability requirements.</li>
-                            <li>Support customer deployments spanning CDN, DNS, Workers, Zero Trust, and DDoS mitigation.</li>
-                            <li>Use structured troubleshooting and clear technical communication to move complex customer issues toward resolution.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Network Support Engineering Intern @ <span>Cisco Systems</span></h3>
-                        <p class="date">May 2025 - Aug 2025</p>
-                        <ul>
-                            <li>Resolved 80+ customer cases with strong CSAT results while collaborating with senior engineers on scalable network solutions.</li>
-                            <li>Led and delivered technical solutions for enterprise clients valued above $300k.</li>
-                            <li>Configured and troubleshot BGP, TCP/IP, NAT, VLANs, DHCP, and firewall policies in customer environments.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Computer Lab Assistant @ <span>University of Houston</span></h3>
-                        <p class="date">Aug 2024 - Present</p>
-                        <ul>
-                            <li>Maintain and troubleshoot 50+ lab workstations to ensure reliable computing access.</li>
-                            <li>Diagnose software, system, and network issues across shared computing environments.</li>
-                            <li>Apply OSI-layered troubleshooting during campus events to minimize downtime.</li>
+                            <li>Resolved 186 customer cases by reproducing each issue, reading logs, and tracing it to root cause, with an 88.9% CSAT.</li>
+                            <li>Built and shipped a troubleshooting assistant that 5 engineers adopted, cutting time-to-diagnosis on recurring error codes by about 80%.</li>
+                            <li>Wrote 2 knowledge base articles the team adopted as its standard reference.</li>
                         </ul>
                     </div>
                 </div>
@@ -574,94 +698,67 @@
                         <h3>Technical Education Coordinator @ <span>AWS Cloud Club</span></h3>
                         <p class="date">Mar 2026 - Present</p>
                         <ul>
-                            <li>Facilitate hands-on AWS workshops by troubleshooting real-time issues and guiding cloud setup.</li>
-                            <li>Support members in building practical cloud and certification skills.</li>
-                            <li>Reinforce architecture fundamentals through live problem solving in AWS environments.</li>
+                            <li>Run hands-on EC2, RDS, Lambda, and CloudFormation workshops for 150 members, debugging broken setups live.</li>
                         </ul>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section id="projects" data-aos="fade-up">
-            <h2>Selected Projects</h2>
-            <div class="project-cards">
-                <div class="card">
-                    <div class="project-links">
-                        <a href="https://github.com/Temi-Ilori/Beat-the-Market" target="_blank" rel="noopener noreferrer" aria-label="GitHub Link"><i class="fab fa-github"></i></a>
-                    </div>
-                    <div class="card-content">
-                        <h3>Beat The Market Portfolio Simulator</h3>
-                        <p>An interactive stock portfolio simulator that lets users build allocations, compare performance against the S&amp;P 500, and evaluate diversification using live financial data.</p>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Network Support Engineering Intern @ <span>Cisco Systems</span></h3>
+                        <p class="date">May 2025 - Aug 2025</p>
                         <ul>
-                            <li>Built a dark-mode financial dashboard with watchlists, diversification scoring, and real-time market event signals.</li>
-                            <li>Integrated Finnhub market data and surfaced risk context in a format that makes portfolio performance easier to interpret.</li>
-                            <li>Deployed the application on S3 static website hosting as a cloud-hosted financial analytics tool.</li>
+                            <li>Closed 80+ enterprise cases live by phone alongside senior engineers, for clients valued at $300k+.</li>
+                            <li>Built a Python command line tool that cut switch troubleshooting time by about 80% and went into daily use on the team.</li>
+                            <li>Configured and troubleshot BGP, TCP/IP, NAT, VLANs, DHCP, and firewall policies.</li>
                         </ul>
-                    </div>
-                    <div class="tech-stack">
-                        <span>JavaScript</span><span>HTML/CSS</span><span>Finnhub API</span><span>S3</span>
                     </div>
                 </div>
-
-                <div class="card">
-                    <div class="project-links">
-                        <a href="https://cf-troubleshooter.temiilori27.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="View Cloudflare Workers AI Chatbot"><i class="fab fa-github"></i></a>
-                    </div>
-                    <div class="card-content">
-                        <h3>Cloudflare Workers AI Chatbot</h3>
-                        <p>A serverless, multi-turn AI chatbot deployed on Cloudflare’s global edge network for low-latency inference.</p>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Web3 Security Data Analytics Extern @ <span>Webacy</span></h3>
+                        <p class="date">Oct 2024 - Nov 2024</p>
                         <ul>
-                            <li>Built and deployed the application with Cloudflare Workers and Wrangler CLI, integrating Meta’s Llama 3.1 model through the Workers AI API.</li>
-                            <li>Designed conversation flow around environment bindings, routing configuration, and chat state for a live workers.dev deployment.</li>
-                            <li>Used the project to explore how edge compute changes the delivery of responsive AI experiences.</li>
+                            <li>Labeled and validated smart contract risk data, then ran frequency, correlation, and cluster analysis in Python.</li>
                         </ul>
-                    </div>
-                    <div class="tech-stack">
-                        <span>Cloudflare Workers</span><span>Workers AI</span><span>Wrangler CLI</span><span>Llama 3.1</span>
                     </div>
                 </div>
-
-                <div class="card">
-                    <div class="project-links">
-                        <a href="https://github.com/Temi-Ilori/final-project-Temi-Ilori" target="_blank" rel="noopener noreferrer" aria-label="GitHub Link"><i class="fab fa-github"></i></a>
-                    </div>
-                    <div class="card-content">
-                        <h3>Recipe Inventory Management System</h3>
-                        <p>A Recipe Manager API that tracks ingredients, recipes, and inventory levels, then updates stock automatically when cooking actions happen so the system stays consistent in real time.</p>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Computer Lab Assistant @ <span>University of Houston</span></h3>
+                        <p class="date">Aug 2024 - May 2026</p>
                         <ul>
-                            <li>Built CRUD REST endpoints for recipes, ingredients, and inventory relationships.</li>
-                            <li>Added validation and atomic inventory deduction logic to prevent inconsistent stock states across write operations.</li>
-                            <li>Designed the system as a backend project that shows data integrity, state management, and cloud-minded systems thinking.</li>
+                            <li>Maintained and troubleshot 50+ lab workstations across software, system, and network issues.</li>
                         </ul>
-                    </div>
-                    <div class="tech-stack">
-                        <span>Flask</span><span>REST APIs</span><span>SQL</span><span>AWS Aurora</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="publications" data-aos="fade-up">
-            <h2>Certifications</h2>
-            <div class="publication-card">
-                <h3>Credentials That Support My Architecture Path</h3>
-                <ul>
-                    <li>AWS Certified Cloud Practitioner</li>
-                    <li>CodePath Data Structures &amp; Algorithms</li>
-                    <li>Extern Web3 Security &amp; Data Analytics</li>
-                    <li>Intro to Cluster Computing, University of Houston, March 2026</li>
-                    <li>Get Started with OutSystems and AI, Mindsmith</li>
-                </ul>
-                <div class="tech-stack">
-                    <span>AWS</span><span>Architecture</span><span>Systems</span><span>Cloud</span>
+            <h2>Wins &amp; Certifications</h2>
+            <div class="wins">
+                <div class="publication-card">
+                    <h3>Competitions</h3>
+                    <ul>
+                        <li>1st of 20 teams, AWS Jam at UHacks 2026, with a perfect score and no clues used</li>
+                        <li>3rd of nearly 300 competitors, cloudathon@UH 2026, where I owned the security section</li>
+                    </ul>
+                </div>
+                <div class="publication-card">
+                    <h3>Certifications</h3>
+                    <ul>
+                        <li>AWS Certified Cloud Practitioner</li>
+                        <li>Tableau Desktop Foundations, Salesforce</li>
+                        <li>CodePath Data Structures &amp; Algorithms</li>
+                        <li>Intro to Cluster Computing, University of Houston</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
         <section id="contact" class="contact-section" data-aos="fade-up">
             <h2>Let's Connect</h2>
-            <p>I’m most interested in cloud, networking, security, and developer-platform work where I can solve real technical problems and help build systems people can depend on.<br>Whether you want to compare notes on Internet infrastructure, AI, or an opportunity, I’d be glad to connect.</p>
+            <p>I like talking to people who work on trading systems, operations, and risk.<br>If that’s you, or you just want to tell me what ARIA is getting wrong, say hello.</p>
             <div class="contact-actions">
                 <a href="https://www.linkedin.com/in/temiilori/" class="button" target="_blank" rel="noopener noreferrer">Say Hello</a>
                 <a href="./Temiloluwa-Ilori-Resume.pdf" class="button" download>Download Resume</a>
@@ -682,7 +779,7 @@
         AOS.init({ duration: 900, once: true, offset: 50 });
 
         const taglineEl = document.querySelector('.tagline');
-        const phrases = ["Cloud & Network Systems Engineer", "Technical Support Engineer", "Internet Infrastructure Problem Solver"];
+        const phrases = ["Systems, support and markets.", "I find out why things break.", "I built a trading bot with rules."];
         let i = 0, j = 0;
         let deleting = false;
 
@@ -713,7 +810,11 @@
             if (savedTheme === 'light') {
                 document.body.classList.add('light-mode');
             }
-            typeWriter();
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                taglineEl.textContent = phrases[0];
+            } else {
+                typeWriter();
+            }
         })();
 
         const navLinks = document.querySelectorAll('nav ol li a.nav-link');
